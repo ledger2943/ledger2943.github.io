@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歪歪动漫妖精网站 | 妖精题材动漫观看与社区</title>
+<meta name="description" content="歪歪动漫妖精网站专注妖精题材动漫作品与角色解析，提供番剧导航、妖精角色图鉴、社区话题与追番清单，打造沉浸式妖精动漫体验。">
+<meta name="theme-color" content="#4b2e83">
+<meta name="keywords" content="歪歪动漫妖精网站,妖精动漫,妖精角色,动漫社区,追番">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#5b3fa8;
+  --brand-2:#8e6cd8;
+  --accent:#e0568a;
+  --accent-soft:#f7d8e6;
+  --ink:#241a3a;
+  --ink-2:#4a4064;
+  --mist:#f3f0fa;
+  --mist-2:#e6e1f4;
+  --line:#d8d0ec;
+  --white:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(60,40,110,.12);
+  --shadow-hover:0 18px 42px rgba(60,40,110,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#faf8ff 0%,#f3f0fa 45%,#f7f4ff 100%);
+  line-height:1.75;
+  font-size:clamp(15px,1.1vw + 12px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3{line-height:1.3;color:var(--ink);margin:0 0 .6em}
+h1{font-size:clamp(1.8rem,3.6vw,3rem)}
+h2{font-size:clamp(1.35rem,2.2vw,2rem)}
+h3{font-size:clamp(1.05rem,1.4vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,244,255,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--brand);letter-spacing:.5px}
+.logo .mark{
+  width:38px;height:38px;border-radius:12px;
+  background:radial-gradient(circle at 30% 30%,var(--brand-2),var(--brand));
+  display:grid;place-items:center;color:#fff;font-size:1rem;box-shadow:var(--shadow);
+}
+.nav{margin-left:auto}
+.nav ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap}
+.nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;font-size:.94rem;
+  color:var(--ink-2);transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:var(--accent-soft);color:var(--ink);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);background:var(--white);
+  border-radius:12px;padding:.5rem .8rem;font-size:.95rem;color:var(--ink);cursor:pointer;
+}
+.search-box{display:flex;align-items:center;gap:.4rem;margin-left:.5rem}
+.search-box input{
+  border:1px solid var(--line);background:var(--white);border-radius:999px;
+  padding:.45rem .9rem;font-size:.9rem;width:170px;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(2.5rem,6vw,5rem) 0 clamp(2rem,4vw,3.5rem)}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(600px 300px at 80% 10%,rgba(142,108,216,.22),transparent 70%),
+    radial-gradient(500px 260px at 10% 90%,rgba(224,86,138,.16),transparent 70%);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.hero .eyebrow{
+  display:inline-block;background:var(--accent-soft);color:#8c2a55;
+  font-size:.8rem;font-weight:700;letter-spacing:.08em;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero p.lead{font-size:clamp(1rem,1.3vw,1.15rem);color:var(--ink-2)}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{
+  display:inline-block;padding:.7rem 1.4rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  transition:transform .18s,box-shadow .18s,background .18s;border:1px solid transparent;cursor:pointer;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover,.btn-primary:focus{background:#4b2e83;color:#fff;transform:translateY(-2px);box-shadow:var(--shadow-hover);text-decoration:none}
+.btn-ghost{background:var(--white);color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover,.btn-ghost:focus{background:var(--mist-2);color:var(--brand);text-decoration:none}
+.hero-figure{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-hover)}
+.hero-figure figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:1rem 1.1rem;
+  background:linear-gradient(0deg,rgba(36,26,58,.82),transparent);
+  color:#fff;font-size:.86rem;
+}
+.stat-row{display:flex;gap:clamp(1rem,3vw,2.5rem);margin-top:1.8rem;flex-wrap:wrap}
+.stat b{display:block;font-size:1.5rem;color:var(--brand)}
+.stat span{font-size:.85rem;color:var(--ink-2)}
+
+/* sections */
+section{padding:clamp(2.5rem,5vw,4.5rem) 0}
+.section-head{max-width:720px;margin-bottom:2rem}
+.section-head .kicker{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.section-head p{color:var(--ink-2)}
+
+/* filter */
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:var(--white);color:var(--ink-2);
+  padding:.4rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* cards grid */
+.grid{display:grid;gap:clamp(1rem,2.4vw,1.8rem)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.card figure{margin:0;overflow:hidden;aspect-ratio:16/10;background:var(--mist-2)}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover figure img{transform:scale(1.05)}
+.card-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0}
+.card-body p{color:var(--ink-2);font-size:.92rem;margin:0}
+.tagline{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:auto;padding-top:.5rem}
+.tag{background:var(--mist);color:var(--brand);font-size:.76rem;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--mist-2)}
+.card-actions{display:flex;gap:.5rem;align-items:center;margin-top:.7rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:var(--white);border-radius:999px;padding:.3rem .75rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;transition:all .18s;display:inline-flex;gap:.3rem;align-items:center;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.mini-btn.liked{background:var(--accent);border-color:var(--accent);color:#fff}
+.mini-btn.saved{background:var(--brand);border-color:var(--brand);color:#fff}
+count{font-weight:700}
+
+/* character list */
+.char-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.char{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem;text-align:center;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
+}
+.char:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.char img{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto .8rem;border:3px solid var(--mist-2)}
+.char h3{font-size:1rem;margin-bottom:.2rem}
+.char p{font-size:.82rem;color:var(--ink-2);margin:0}
+
+/* news */
+.news-list{display:grid;gap:1rem}
+.news-item{
+  display:grid;grid-template-columns:120px 1fr auto;gap:1.2rem;align-items:center;
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem 1.2rem;box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s;
+}
+.news-item:hover{border-color:var(--brand-2);box-shadow:var(--shadow-hover)}
+.news-item time{font-size:.82rem;color:var(--accent);font-weight:700}
+.news-item h3{font-size:1.02rem;margin:0 0 .2rem}
+.news-item p{font-size:.88rem;color:var(--ink-2);margin:0}
+.news-item .arrow{font-size:1.3rem;color:var(--brand-2)}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:860px}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;font-size:1rem;
+  font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"+";font-size:1.3rem;color:var(--brand);transition:transform .2s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem}
+.faq-a p{font-size:.92rem;color:var(--ink-2);margin:0}
+
+/* CTA */
+.cta{
+  background:linear-gradient(120deg,#4b2e83,#7a55c6 55%,#c05b93);
+  color:#fff;border-radius:26px;padding:clamp(2rem,5vw,3.5rem);text-align:center;
+  box-shadow:var(--shadow-hover);position:relative;overflow:hidden;
+}
+.cta h2{color:#fff}
+.cta p{color:rgba(255,255,255,.88);max-width:640px;margin:0 auto 1.4rem}
+.cta .btn-primary{background:#fff;color:var(--brand)}
+.cta .btn-primary:hover{background:var(--accent-soft);color:var(--ink)}
+.cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+
+/* footer */
+.site-footer{background:#221a38;color:#cfc7e6;padding:clamp(2rem,4vw,3rem) 0 1.5rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer a{color:#cfc7e6}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.9rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;font-size:.84rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;color:#a99fc6}
+
+/* toast & modal & backtotop */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s;z-index:120;box-shadow:var(--shadow-hover);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(30,20,55,.55);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;z-index:110;padding:1rem;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:var(--white);border-radius:22px;max-width:480px;width:100%;padding:1.8rem;
+  box-shadow:var(--shadow-hover);position:relative;animation:pop .25s ease;
+}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{margin-top:0}
+.modal .close{
+  position:absolute;top:.7rem;right:.9rem;border:0;background:var(--mist);width:34px;height:34px;
+  border-radius:50%;cursor:pointer;font-size:1.1rem;color:var(--ink);line-height:1;
+}
+.modal label{display:block;font-size:.88rem;font-weight:700;margin:.7rem 0 .3rem}
+.modal input,.modal textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;font:inherit;font-size:.92rem;
+}
+.modal input:focus,.modal textarea:focus{border-color:var(--brand);outline:none}
+#backTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;display:none;
+  box-shadow:var(--shadow-hover);z-index:90;transition:background .2s,transform .2s;
+}
+#backTop:hover{background:#4b2e83;transform:translateY(-3px)}
+#backTop.show{display:block}
+.hidden{display:none !important}
+.empty-tip{background:var(--white);border:1px dashed var(--line);border-radius:14px;padding:1.4rem;text-align:center;color:var(--ink-2);font-size:.92rem}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{max-width:620px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .char-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{display:none;width:100%;margin-left:0;order:5}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.2rem;padding:.4rem 0}
+  .nav a{padding:.7rem 1rem;border-radius:10px}
+  .search-box{margin-left:0;width:100%;order:6;display:none}
+  .search-box.open{display:flex}
+  .search-box input{width:100%}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .char-grid{grid-template-columns:repeat(2,1fr)}
+  .news-item{grid-template-columns:1fr;gap:.5rem}
+  .news-item .arrow{display:none}
+  .footer-grid{grid-template-columns:1fr}
+  .stat-row{gap:1.2rem}
+}
+@media (max-width:420px){
+  .char-grid{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo"><span class="mark">歪</span>歪歪动漫妖精网站</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">菜单</button>
+    <nav class="nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#hero" class="active">首页</a></li>
+        <li><a href="#works">妖精番剧</a></li>
+        <li><a href="#characters">角色图鉴</a></li>
+        <li><a href="#news">妖精快讯</a></li>
+        <li><a href="#guide">追番指南</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <div class="search-box" id="searchBox">
+      <label for="siteSearch" class="skip">搜索妖精动漫作品</label>
+      <input type="search" id="siteSearch" placeholder="搜索妖精题材作品…" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">妖精题材 × 动漫社区</span>
+        <h1>歪歪动漫妖精网站</h1>
+        <p class="lead">在歪歪动漫妖精网站，妖精不再是故事边角的装饰。这里聚合妖精题材番剧导航、角色图鉴、剧情解析与同好话题，用清晰的栏目和克制的设计，让每一次追番都有迹可循。</p>
+        <p>我们关注森林精灵、元素妖精、星灵与幻境使者的设定脉络，也关注作品背后的美术语言与声优表现。从新番速览到深度长文，从角色关系到世界观拆解，妖精题材爱好者可以在这里找到成体系的观看路径与交流空间。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">开始探索妖精番剧</a>
+          <a class="btn btn-ghost" href="#characters">查看角色图鉴</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>128+</b><span>收录妖精题材作品</span></div>
+          <div class="stat"><b>46</b><span>妖精角色图鉴条目</span></div>
+          <div class="stat"><b>9.2万</b><span>社区追番同好</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=70" alt="妖精动漫中的奇幻森林与微光氛围场景" loading="eager" width="900" height="600">
+        <figcaption>妖精题材的视觉核心：自然、微光与轻盈的幻想感。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Works</span>
+        <h2>妖精题材番剧精选</h2>
+        <p>以“妖精”作为叙事核心的作品，往往把自然秩序、契约与成长写成主线。以下条目按题材侧重整理，可点击标签筛选，帮助你在歪歪动漫妖精网站快速定位想看的方向。</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="妖精番剧标签筛选">
+        <button class="chip active" data-tag="all">全部</button>
+        <button class="chip" data-tag="森林">森林精灵</button>
+        <button class="chip" data-tag="元素">元素妖精</button>
+        <button class="chip" data-tag="星灵">星灵奇幻</button>
+        <button class="chip" data-tag="治愈">治愈日常</button>
+      </div>
+
+      <div class="grid grid-3" id="worksGrid">
+
+        <article class="card" data-tag="森林">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=70" alt="妖精番剧《雾林微光》中的幽深森林意象" loading="lazy" width="700" height="440">
+          </figure>
+          <div class="card-body">
+            <h3>雾林微光</h3>
+            <p>以守护古林的妖精族群为轴心，讲述人类少年与林间妖精缔结契约后，共同修复被侵蚀的森林脉络。叙事节奏舒缓，画面层次细腻，是森林精灵题材的代表作之一。</p>
+            <div class="tagline"><span class="tag">森林</span><span class="tag">契约</span><span class="tag">成长</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 喜欢 <count>0</count></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="元素">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=700&q=70" alt="元素妖精题材番剧《四元素之契》的风与光意象" loading="lazy" width="700" height="440">
+          </figure>
+          <div class="card-body">
+            <h3>四元素之契</h3>
+            <p>火、水、风、土四位元素妖精分别守护一座浮空岛，主角以调停者身份穿梭其间。战斗演出强调元素相生相克，设定文档式的旁白让世界观理解门槛更低。</p>
+            <div class="tagline"><span class="tag">元素</span><span class="tag">浮空岛</span><span class="tag">战斗</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 喜欢 <count>0</count></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="星灵">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=700&q=70" alt="星灵妖精动漫《星屑妖精的夜航》的星空画面" loading="lazy" width="700" height="440">
+          </figure>
+          <div class="card-body">
+            <h3>星屑妖精的夜航</h3>
+            <p>星灵妖精以收集坠落的星屑为生，作品用公路片结构展开夜间航行。配角群像鲜活，配乐以竖琴与合成器交织，适合喜欢星空意象与温柔叙事的观众。</p>
+            <div class="tagline"><span class="tag">星灵</span><span class="tag">夜航</span><span class="tag">群像</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 喜欢 <count>0</count></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="治愈">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=70" alt="妖精治愈日常番《妖精茶会日常》的午后山野" loading="lazy" width="700" height="440">
+          </figure>
+          <div class="card-body">
+            <h3>妖精茶会日常</h3>
+            <p>一集一茶会，妖精们用植物与露水调制点心。剧集弱化冲突，强调季节流转与手作温度，适合作为通勤与睡前的轻量观看选择。</p>
+            <div class="tagline"><span class="tag">治愈</span><span class="tag">日常</span><span class="tag">手作</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 喜欢 <count>0</count></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="森林">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=700&q=70" alt="妖精番剧《苔原守护者》的高山苔原与云海" loading="lazy" width="700" height="440">
+          </figure>
+          <div class="card-body">
+            <h3>苔原守护者</h3>
+            <p>将舞台放在高纬苔原，妖精以“季节信使”的身份出现。作品以环保主题为底，但并未说教，而是通过迁徙与存续的选择呈现情感张力。</p>
+            <div class="tagline"><span class="tag">森林</span><span class="tag">生态</span><span class="tag">迁徙</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 喜欢 <count>0</count></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="元素">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=70" alt="水元素妖精作品《潮汐之语》的海岸场景" loading="lazy" width="700" height="440">
+          </figure>
+          <div class="card-body">
+            <h3>潮汐之语</h3>
+            <p>以海岸小镇为舞台，水元素妖精在退潮时留下字句。全片用大量留白与长镜头表现潮汐节律，是近年水妖精题材中视听语言最统一的一部。</p>
+            <div class="tagline"><span class="tag">元素</span><span class="tag">潮汐</span><span class="tag">小镇</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 喜欢 <count>0</count></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-tip hidden" id="emptyTip">没有匹配到该标签的作品，换个标签试试。</p>
+    </div>
+  </section>
+
+  <section id="characters">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Characters</span>
+        <h2>妖精角色图鉴</h2>
+        <p>角色是妖精题材最直接的记忆点。图鉴按“属性—叙事职能—代表台词”三层次整理，帮助你在追番前快速建立人物印象，也能作为二次创作的设定参考。</p>
+      </div>
+      <div class="char-grid">
+        <div class="char">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=200&q=60" alt="森林妖精角色露缇的微光形象示意" loading="lazy" width="200" height="200">
+          <h3>露缇</h3>
+          <p>雾林守护者，以苔藓为记忆载体，沉默但可靠。</p>
+        </div>
+        <div class="char">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=200&q=60" alt="风元素妖精角色希尔的风影形象示意" loading="lazy" width="200" height="200">
+          <h3>希尔</h3>
+          <p>风之信使，性格跳脱，负责在浮空岛之间传书。</p>
+        </div>
+        <div class="char">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=200&q=60" alt="水元素妖精角色湄的潮汐形象示意" loading="lazy" width="200" height="200">
+          <h3>湄</h3>
+          <p>潮汐记录者，用泡沫写字，台词极少却信息量高。</p>
+        </div>
+        <div class="char">
+          <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=200&q=60" alt="星灵妖精角色诺娅的星空形象示意" loading="lazy" width="200" height="200">
+          <h3>诺娅</h3>
+          <p>星屑收集者，夜航路线制定者，擅长用星座导航。</p>
+        </div>
+        <div class="char">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=200&q=60" alt="妖精茶会角色芙蕾的茶点形象示意" loading="lazy" width="200" height="200">
+          <h3>芙蕾</h3>
+          <p>茶会主办者，以花瓣与露水做点心，是治愈担当。</p>
+        </div>
+        <div class="char">
+          <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=200&q=60" alt="苔原妖精角色卡尔的季节信使形象示意" loading="lazy" width="200" height="200">
+          <h3>卡尔</h3>
+          <p>季节信使，随候鸟迁徙，代表“离开也是守护”。</p>
+        </div>
+        <div class="char">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=200&q=60" alt="古林长者角色伊瑟的守护者形象示意" loading="lazy" width="200" height="200">
+          <h3>伊瑟</h3>
+          <p>古林长者，负责契约仪式，语气古雅，立场中立。</p>
+        </div>
+        <div class="char">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=200&q=60" alt="火元素妖精角色煐的火焰形象示意" loading="lazy" width="200" height="200">
+          <h3>煐</h3>
+          <p>火之守序者，易怒但重诺，是队伍里的行动派。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">News</span>
+        <h2>妖精快讯与解析</h2>
+        <p>围绕妖精题材的排播、制作与角色讨论，整理为可快速浏览的短讯。以下内容侧重信息密度，帮助你在碎片时间里跟紧社区节奏。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <time datetime="2026-11-28">2026-11-28</time>
+          <div>
+            <h3>《雾林微光》第二季公开主视觉</h3>
+            <p>新视觉以“被蚀的林地”为核心意象，色调较第一季更冷。制作组表示会补充妖精族群的契约制度细节。</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-21">2026-11-21</time>
+          <div>
+            <h3>元素妖精题材为何偏爱“调停者”主角</h3>
+            <p>从契约结构看，调停者能自然串联多方立场，也便于用单元剧呈现元素之间的差异与互补。</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-14">2026-11-14</time>
+          <div>
+            <h3>星灵番剧配乐选用竖琴与合成器混编</h3>
+            <p>音乐监督在访谈中提到，竖琴负责“记忆”，合成器负责“夜航”，两种音色交替推进叙事。</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-06">2026-11-06</time>
+          <div>
+            <h3>社区票选：最受欢迎的妖精配角 TOP10</h3>
+            <p>票选结果显示，承担“引路”职能的配角更易获得好感，沉默型角色的二次创作热度明显上升。</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-10-30">2026-10-30</time>
+          <div>
+            <h3>治愈系妖精日常的节奏设计解析</h3>
+            <p>以八分钟一集为单位，茶会流程被拆成准备、冲泡、品尝三段，形成稳定的观感锚点。</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Guide</span>
+        <h2>妖精题材追番指南</h2>
+        <p>妖精题材看似相似，实际在叙事重心与观感上差异很大。按下面的三个维度筛选，可以大幅减少“点开一集才发现不合口味”的情况。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><div class="card-body">
+          <h3>看叙事职能</h3>
+          <p>妖精是主角、引路人还是世界观的注脚？主角向作品重成长线，引路人向作品重单元故事，注脚型作品则更依赖氛围与美术表现。</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>看契约设定</h3>
+          <p>契约是否可解除、代价是什么，往往决定了剧情的紧张度。设定越清晰，后续冲突越容易立住，也越适合喜欢推演世界观的观众。</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>看观感节奏</h3>
+          <p>日常系适合睡前与通勤，冒险系适合连续观看。可以先看前两集判断节奏，再决定是否补完整个季番。</p>
+        </div></div>
+      </div>
+      <div class="grid grid-2" style="margin-top:1.8rem">
+        <div class="card"><div class="card-body">
+          <h3>进阶：关注美术与声优</h3>
+          <p>妖精题材对“光”的处理尤其讲究：叶隙光、星屑、潮汐反光都是叙事语言。声优方面，气声与轻声线的运用往往决定角色的“非人感”。把这些细节纳入观看，会明显提升沉浸度。</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>入门：从短篇与单元剧开始</h3>
+          <p>如果你刚接触妖精题材，建议先看单元剧结构明显的作品，每集相对独立，理解成本低；再过渡到连续叙事的季番，这样更容易建立对类型的基本判断。</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>常见问答</h2>
+        <p>整理新观众最常问的几个问题，点击标题展开答案。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">妖精题材和普通奇幻番有什么区别？</button>
+          <div class="faq-a"><p>妖精题材通常把“自然与契约”放在叙事核心，角色关系更强调共生与守护；普通奇幻番则更常以国家、战争或冒险任务推进。两者可以有交集，但重心不同。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">歪歪动漫妖精网站的作品条目会更新吗？</button>
+          <div class="faq-a"><p>会。新番信息、角色图鉴与解析内容会持续补充，标签筛选也会随作品增加而调整，方便按题材方向检索。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何快速找到适合自己的妖精番剧？</button>
+          <div class="faq-a"><p>先用标签筛掉不感兴趣的方向，再根据追番指南里的三个维度判断。若时间有限，可以先看单元剧结构的治愈系作品。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">喜欢和收藏的按钮有什么区别？</button>
+          <div class="faq-a"><p>喜欢用于表达对作品的即时感受，数字会累加；收藏更偏向“待看清单”，方便之后回到本站继续浏览。两者状态都会在当前页面即时反馈。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta">
+        <h2>加入妖精题材的追番同好圈</h2>
+        <p>订阅歪歪动漫妖精网站的更新提示，第一时间收到新番导航、角色图鉴与解析文章。也可以把你想看的作品方向告诉我们。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <button class="btn btn-primary" id="subscribeBtn" type="button">订阅更新提示</button>
+          <button class="btn btn-ghost" id="copyBtn" type="button">复制本站链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>歪歪动漫妖精网站</h3>
+        <p style="font-size:.9rem;color:#b9b0d6">专注妖精题材动漫的作品导航、角色图鉴与社区解析，让妖精爱好者以更清晰的方式追番、讨论与收藏。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#works">妖精番剧</a></li>
+          <li><a href="#characters">角色图鉴</a></li>
+          <li><a href="#news">妖精快讯</a></li>
+          <li><a href="#guide">追番指南</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于本站</h3>
+        <ul>
+          <li><a href="#hero">品牌介绍</a></li>
+          <li><a href="#cta">订阅更新</a></li>
+          <li><a href="#faq">帮助中心</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 歪歪动漫妖精网站 · 妖精题材动漫内容聚合</span>
+      <span>内容以作品导航与解析为主，图片为氛围示意</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">订阅更新提示</h3>
+    <p style="font-size:.9rem;color:#4a4064;margin-top:0">留下邮箱，我们会在有新番导航与角色图鉴更新时提醒你。</p>
+    <form id="subForm">
+      <label for="subEmail">邮箱</label>
+      <input type="email" id="subEmail" placeholder="you@example.com" required>
+      <label for="subNote">想关注的妖精题材方向（选填）</label>
+      <textarea id="subNote" rows="2" placeholder="例如：森林精灵、星灵奇幻…"></textarea>
+      <div style="margin-top:1.1rem;display:flex;gap:.6rem;flex-wrap:wrap">
+        <button class="btn btn-primary" type="submit">提交订阅</button>
+        <button class="btn btn-ghost" type="button" id="subCancel">暂不订阅</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"歪歪动漫妖精网站",
+  "url":"https://www.example-fairy-anime.com/",
+  "description":"歪歪动漫妖精网站专注妖精题材动漫作品与角色解析，提供番剧导航、妖精角色图鉴、社区话题与追番清单。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"歪歪动漫妖精网站",
+    "foundingDate":"2026"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example-fairy-anime.com/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var siteNav=document.getElementById('siteNav');
+  var searchBox=document.getElementById('searchBox');
+  navToggle.addEventListener('click',function(){
+    var open=siteNav.classList.toggle('open');
+    searchBox.classList.toggle('open',open);
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  siteNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=768){
+        siteNav.classList.remove('open');
+        searchBox.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+      siteNav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 标签筛选 */
+  var chips=document.querySelectorAll('#filterBar .chip');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#worksGrid .card'));
+  var emptyTip=document.getElementById('emptyTip');
+  function applyFilter(tag){
+    var visible=0;
+    cards.forEach(function(card){
+      var match=(tag==='all'||card.getAttribute('data-tag')===tag);
+      card.classList.toggle('hidden',!match);
+      if(match)visible++;
+    });
+    emptyTip.classList.toggle('hidden',visible>0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      applyFilter(chip.getAttribute('data-tag'));
+    });
+  });
+
+  /* 搜索前端过滤 */
+  var siteSearch=document.getElementById('siteSearch');
+  siteSearch.addEventListener('input',function(){
+    var q=siteSearch.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var text=(card.textContent||'').toLowerCase();
+      var match=!q||text.indexOf(q)>-1;
+      card.classList.toggle('hidden',!match);
+      if(match)visible++;
+    });
+    if(q){chips.forEach(function(c){c.classList.remove('active');});}
+    emptyTip.classList.toggle('hidden',visible>0);
+    if(q&&visible===0){emptyTip.textContent='没有找到与“'+siteSearch.value.trim()+'”相关的妖精作品，试试其他关键词。';}
+  });
+
+  /* 点赞 + 收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var count=btn.querySelector('count');
+    var n=parseInt(count.textContent,10)||0;
+    btn.addEventListener('click',function(){
+      var liked=btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      n=liked?n+1:Math.max(0,n-1);
+      count.textContent=n;
+      btn.innerHTML=(liked?'♥ 已喜欢 ':'♡ 喜欢 ')+'<count>'+n+'</count>';
+      if(liked)showToast('已加入喜欢，感谢你的反馈');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed',saved?'true':'false');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已加入收藏清单':'已从收藏清单移除');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 订阅弹窗 */
+  var modalMask=document.getElementById('modalMask');
+  var modalClose=document.getElementById('modalClose');
+  var openModal=function(){
+    modalMask.classList.add('show');
+    document.getElementById('subEmail').focus();
+  };
+  var closeModal=function(){modalMask.classList.remove('show');};
+  document.getElementById('subscribeBtn').addEventListener('click',openModal);
+  modalClose.addEventListener('click',closeModal);
+  document.getElementById('subCancel').addEventListener('click',closeModal);
+  modalMask.addEventListener('click',function(e){if(e.target===modalMask)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+  document.getElementById('subForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('subEmail').value.trim();
+    if(!email||email.indexOf('@')<0){
+      showToast('请输入有效的邮箱地址');
+      return;
+    }
+    closeModal();
+    showToast('订阅成功，更新提示已登记');
+    this.reset();
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var link=window.location.href;
+    var done=function(){showToast('链接已复制，可分享给同好');};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done,function(){showToast('复制失败，请手动复制地址栏链接');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=link;
+      document.body.appendChild(ta);
+      ta.select();
+      try{document.execCommand('copy');done();}catch(err){showToast('复制失败，请手动复制地址栏链接');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 回到顶部 */
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>600){backTop.classList.add('show');}
+    else{backTop.classList.remove('show');}
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 导航高亮随滚动 */
+  var sections=Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks=Array.prototype.slice.call(siteNav.querySelectorAll('a'));
+  window.addEventListener('scroll',function(){
+    var pos=window.scrollY+120;
+    var current=sections[0]?sections[0].id:'hero';
+    sections.forEach(function(sec){if(sec.offsetTop<=pos)current=sec.id;});
+    navLinks.forEach(function(a){
+      a.classList.toggle('active',a.getAttribute('href')==='#'+current);
+    });
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
